@@ -5,7 +5,22 @@
     let lastAuthCheck = Date.now();
     let currentMode = 'login';
 
+    const GUEST_FLAG = 'wurstclicker_guest';
+    let guestMode = false;
+
+    function hasGuestFlag() {
+        try { return localStorage.getItem(GUEST_FLAG) === '1'; } catch (e) { return false; }
+    }
+
+    function setGuestFlag(on) {
+        try {
+            if (on) localStorage.setItem(GUEST_FLAG, '1');
+            else localStorage.removeItem(GUEST_FLAG);
+        } catch (e) {}
+    }
+
     App.getCurrentUser = () => currentUser;
+    App.isGuest = () => guestMode && !currentUser;
 
     const authElements = {
         screen: document.getElementById('auth-screen'),
@@ -20,6 +35,9 @@
         registerUsernameInput: document.getElementById('auth-register-username'),
         signOutBtn: document.getElementById('auth-signout-btn'),
         userLabel: document.getElementById('auth-user-email'),
+        statusPrefix: document.getElementById('auth-status-prefix'),
+        guestBtn: document.getElementById('auth-guest-btn'),
+        accountRow: document.getElementById('account-row'),
         tabLogin: document.getElementById('tab-login'),
         tabRegister: document.getElementById('tab-register')
     };
@@ -38,6 +56,30 @@
         passwordInput: document.getElementById('account-password'),
         passwordConfirmInput: document.getElementById('account-password-confirm')
     };
+
+    function applyModeUI() {
+        const guest = App.isGuest();
+        if (authElements.statusPrefix) {
+            authElements.statusPrefix.textContent = guest ? 'Spielst als ' : 'Eingeloggt als ';
+        }
+        if (guest) {
+            authElements.userLabel.textContent = 'Gast';
+        }
+        if (authElements.signOutBtn) {
+            authElements.signOutBtn.textContent = guest ? 'Anmelden' : 'Logout';
+        }
+        if (authElements.accountRow) {
+            authElements.accountRow.style.display = guest ? 'none' : '';
+        }
+    }
+
+    function startGuestMode() {
+        guestMode = true;
+        currentUser = null;
+        setGuestFlag(true);
+        App.hideOverlay(authElements.screen);
+        applyModeUI();
+    }
 
     function showAuthScreen() {
         App.showOverlay(authElements.screen);
@@ -89,6 +131,10 @@
 
                 if (!session) {
                     currentUser = null;
+                    if (hasGuestFlag()) {
+                        startGuestMode();
+                        return;
+                    }
                     showAuthScreen();
                     return;
                 }
@@ -110,11 +156,18 @@
                         }
 
                         currentUser = user;
+                        guestMode = false;
+                        setGuestFlag(false);
                         App.hideOverlay(authElements.screen);
+                        applyModeUI();
                         authElements.userLabel.textContent = user.user_metadata?.display_name || user.email;
                     });
             })
             .catch(() => {
+                if (hasGuestFlag()) {
+                    startGuestMode();
+                    return;
+                }
                 showAuthScreen();
             });
     };
@@ -251,6 +304,13 @@
 
     function signOutUser() {
         App.saveGame();
+
+        if (App.isGuest()) {
+            setGuestFlag(false);
+            location.reload();
+            return;
+        }
+
         supabaseClient.auth.signOut().then(() => {
             currentUser = null;
             location.reload();
@@ -431,6 +491,12 @@
     authElements.tabLogin?.addEventListener('click', () => switchMode('login'));
     authElements.tabRegister?.addEventListener('click', () => switchMode('register'));
     authElements.signOutBtn?.addEventListener('click', signOutUser);
+
+    authElements.guestBtn?.addEventListener('click', () => {
+        startGuestMode();
+        App.loadGame();
+        App.updateUI();
+    });
 
     authElements.loginForm?.addEventListener('submit', (e) => {
         e.preventDefault();

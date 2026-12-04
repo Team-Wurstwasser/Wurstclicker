@@ -95,6 +95,9 @@
                 </form>
 
                 <p id="auth-error" class="auth-message-error"></p>
+
+                <div class="auth-divider"><span>oder</span></div>
+                <button type="button" id="auth-guest-btn" class="auth-guest-btn">Ohne Konto spielen</button>
             </div>
         </div>
 
@@ -155,11 +158,11 @@
 
                 <div class="settings-content">
                     <div class="setting-item">
-                        <span>Eingeloggt als <span id="auth-user-email"></span></span>
+                        <span><span id="auth-status-prefix">Eingeloggt als </span><span id="auth-user-email"></span></span>
                         <button id="auth-signout-btn" class="delete-btn">Logout</button>
                     </div>
 
-                    <div class="setting-item">
+                    <div class="setting-item" id="account-row">
                         <span>Konto</span>
                         <button id="account-toggle" class="setting-item-btn">Verwalten</button>
                     </div>

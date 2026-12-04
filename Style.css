@@ -1062,3 +1062,35 @@ body {
         padding: 16px;
     }
 }
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8d6e63;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e1d3b7;
+}
+
+.auth-guest-btn {
+    background: #fff;
+    color: #8b4513;
+    border: 2px solid #8b4513;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.auth-guest-btn:hover { background: #f6ebd9; }
