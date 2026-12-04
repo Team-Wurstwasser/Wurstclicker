@@ -626,7 +626,7 @@
             App.saveGame();
         }
     });
-    window.addEventListener('pagehide', App.saveGame());
+    window.addEventListener('pagehide', () => App.saveGame());
 
     Object.freeze(App);
 

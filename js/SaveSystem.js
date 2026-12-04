@@ -54,10 +54,124 @@
         }
     }
 
-    function saveGameToCloud() {
-        const payload = getSaveData();
-        const payloadString = JSON.stringify(payload);
+    const LOCAL_PREFIX = 'wurstclicker_save_';
+    const GUEST_KEY = LOCAL_PREFIX + 'guest';
+    let lastLocalString = null;
+    let localBaseCloud = 0;
 
+    function getLocalKey() {
+        const user = App.getCurrentUser();
+        if (user) return LOCAL_PREFIX + user.id;
+        if (App.isGuest()) return GUEST_KEY;
+        return null;
+    }
+
+    function readLocal(key) {
+        if (!key) return null;
+        try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return null;
+            const rec = JSON.parse(raw);
+            return rec && rec.data ? rec : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeLocal(key, rec) {
+        if (!key) return;
+        try {
+            localStorage.setItem(key, JSON.stringify(rec));
+        } catch (e) {
+        }
+    }
+
+    function removeLocal(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function saveLocal(payload, payloadString) {
+        const key = getLocalKey();
+        if (!key) return;
+
+        writeLocal(key, {
+            v: 1,
+            t: Date.now(),
+            data: payload,
+            dirty: !!App.getCurrentUser() && payloadString !== lastSavedSnapshot,
+            baseCloud: localBaseCloud
+        });
+        lastLocalString = payloadString;
+    }
+
+    function markLocalSynced(uploadedString, cloudTime) {
+        localBaseCloud = cloudTime || localBaseCloud;
+        const key = getLocalKey();
+        const rec = readLocal(key) || {
+            v: 1,
+            t: Date.now(),
+            data: JSON.parse(uploadedString),
+            dirty: false,
+            baseCloud: localBaseCloud
+        };
+
+        rec.baseCloud = localBaseCloud;
+        if (JSON.stringify(rec.data) === uploadedString) {
+            rec.dirty = false;
+        }
+        writeLocal(key, rec);
+    }
+
+    function applyLocalRecord(rec, cloudTime) {
+        applySaveData(rec.data);
+        if (cloudTime) {
+            localBaseCloud = cloudTime;
+            App.setLastSave(cloudTime);
+        }
+        lastLocalString = JSON.stringify(getSaveData());
+        App.updateUI();
+    }
+
+    function preferLocal(local, cloud, cloudTime) {
+        if (cloudTime <= (local.baseCloud || 0)) return true;
+
+        try {
+            const localCookies = new Decimal(local.data?.stats?.lifetimeCookies || 0);
+            const cloudCookies = new Decimal(cloud.save_data?.stats?.lifetimeCookies || 0);
+            return localCookies.gt(cloudCookies);
+        } catch (e) {
+            return false;
+        }
+    }
+
+
+    function uploadSave(payload, payloadString) {
+        return supabaseClient
+            .from('game_saves')
+            .upsert({
+                user_id: App.getCurrentUser().id,
+                save_data: payload
+            })
+            .select('updated_at')
+            .single()
+            .then(saveResult => {
+                if (saveResult.error) {
+                    return;
+                }
+
+                lastSavedSnapshot = payloadString;
+
+                const cloudTime = saveResult.data?.updated_at
+                    ? new Date(saveResult.data.updated_at).getTime()
+                    : 0;
+                if (cloudTime) {
+                    App.setLastSave(cloudTime);
+                }
+                markLocalSynced(payloadString, cloudTime);
+            });
+    }
+
+    function saveGameToCloud(payload, payloadString) {
         if (payloadString === lastSavedSnapshot) {
             return;
         }
@@ -68,13 +182,11 @@
             .eq('user_id', App.getCurrentUser().id)
             .maybeSingle()
             .then(result => {
-                const existing = result.data;
-                const fetchError = result.error;
-
-                if (fetchError) {
+                if (result.error) {
                     return;
                 }
 
+                const existing = result.data;
                 if (existing?.updated_at) {
                     const remoteTime = new Date(existing.updated_at).getTime();
 
@@ -84,52 +196,85 @@
                     }
                 }
 
-                return supabaseClient
-                    .from('game_saves')
-                    .upsert({
-                        user_id: App.getCurrentUser().id,
-                        save_data: payload
-                    })
-                    .select('updated_at')
-                    .single()
-                    .then(saveResult => {
-                        const saveError = saveResult.error;
-                        const savedData = saveResult.data;
+                return uploadSave(payload, payloadString);
+            })
+            .catch(() => {});
+    }
 
-                        if (saveError) {
-                            return;
-                        }
-
-                        lastSavedSnapshot = payloadString;
-
-                        if (savedData?.updated_at) {
-                            App.setLastSave(new Date(savedData.updated_at).getTime());
-                        }
-                    });
-            });
+    function pushCurrentStateToCloud() {
+        const payload = getSaveData();
+        return uploadSave(payload, JSON.stringify(payload));
     }
 
     function loadGameFromCloud() {
+        const user = App.getCurrentUser();
+        if (!user) return;
+        const key = getLocalKey();
+
         supabaseClient
             .from('game_saves')
             .select('save_data, updated_at')
-            .eq('user_id', App.getCurrentUser().id)
+            .eq('user_id', user.id)
             .maybeSingle()
             .then(result => {
-                const data = result.data;
-                const error = result.error;
+                const cloud = result.data;
+                const local = readLocal(key);
 
-                if (error || !data) {
+                if (result.error) {
+                    if (local && isSaveEmpty()) {
+                        applyLocalRecord(local, local.baseCloud || 0);
+                    }
                     return;
                 }
 
-                applySaveData(data.save_data);
-                
-                lastSavedSnapshot = JSON.stringify(getSaveData());
-                App.setLastSave(new Date(data.updated_at).getTime());
+                if (!cloud) {
+                    if (local) {
+                        applyLocalRecord(local, 0);
+                        return pushCurrentStateToCloud();
+                    }
+
+                    const guest = readLocal(GUEST_KEY);
+                    if (guest && isSaveEmpty()) {
+                        applyLocalRecord(guest, 0);
+                        removeLocal(GUEST_KEY);
+                        return pushCurrentStateToCloud();
+                    }
+                    return;
+                }
+
+                const cloudTime = new Date(cloud.updated_at).getTime();
+
+                if (local && local.dirty && preferLocal(local, cloud, cloudTime)) {
+                    applyLocalRecord(local, cloudTime);
+                    return pushCurrentStateToCloud();
+                }
+
+                applySaveData(cloud.save_data);
+
+                const payload = getSaveData();
+                const payloadString = JSON.stringify(payload);
+                lastSavedSnapshot = payloadString;
+                lastLocalString = payloadString;
+                localBaseCloud = cloudTime;
+                App.setLastSave(cloudTime);
+
+                writeLocal(key, {
+                    v: 1,
+                    t: Date.now(),
+                    data: payload,
+                    dirty: false,
+                    baseCloud: cloudTime
+                });
 
                 App.updateUI();
-            });
+            })
+            .catch(() => {});
+    }
+
+    function loadGameFromLocal() {
+        const rec = readLocal(GUEST_KEY);
+        if (!rec) return;
+        applyLocalRecord(rec, 0);
     }
 
     function isSaveEmpty() {
@@ -144,31 +289,49 @@
     }
 
     App.saveGame = function() {
-        if (App.isResetting() || !App.getCurrentUser()) return;
+        if (App.isResetting()) return;
+
+        const user = App.getCurrentUser();
+        if (!user && !App.isGuest()) return;
 
         if (isSaveEmpty()) {
             return;
         }
 
-        saveGameToCloud();
+        const payload = getSaveData();
+        const payloadString = JSON.stringify(payload);
+
+        if (payloadString !== lastLocalString) {
+            saveLocal(payload, payloadString);
+        }
+
+        if (user) {
+            saveGameToCloud(payload, payloadString);
+        }
     };
 
     App.loadGame = function() {
-        if (!App.getCurrentUser()) return;
-        loadGameFromCloud();
+        if (App.getCurrentUser()) {
+            loadGameFromCloud();
+        } else if (App.isGuest()) {
+            loadGameFromLocal();
+        }
     };
 
     App.resetGame = function() {
         if (confirm("Wirklich alles löschen? Fortschritt geht verloren!")) {
             App.setResetting(true);
-        
-            if (App.getCurrentUser()) {
-                supabaseClient.from('game_saves').delete().eq('user_id', App.getCurrentUser().id)
+
+            const user = App.getCurrentUser();
+            removeLocal(getLocalKey());
+
+            if (user) {
+                supabaseClient.from('game_saves').delete().eq('user_id', user.id)
                     .then(() => {
                         location.reload();
                     })
                     .catch(() => {
-                        location.reload(); 
+                        location.reload();
                     });
             } else {
                 location.reload();

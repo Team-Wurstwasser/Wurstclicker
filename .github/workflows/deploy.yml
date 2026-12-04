@@ -2,7 +2,6 @@ name: Deploy to GitHub Pages
 
 on:
   workflow_dispatch:
-
   push:
     branches:
       - main
@@ -25,90 +24,74 @@ jobs:
 
       - name: Node.js einrichten
         uses: actions/setup-node@v7
+        with:
+          node-version: "26"
 
       - name: Version ermitteln
         id: version
         run: |
-          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          SHORT_SHA="${GITHUB_SHA:0:7}"
           echo "version=$SHORT_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Dist-Ordner vorbereiten
         run: |
           mkdir -p dist
-          cp -r * dist/ 2>/dev/null || true
+          find . -maxdepth 1 ! -name "." ! -name "dist" ! -name ".git" ! -name ".github" -exec cp -r {} dist/ \;
 
       - name: Version.js ersetzen
         run: |
+          mkdir -p dist/js
           cp .github/build/Version.js dist/js/Version.js
-          sed -i \
-            -e "s/BUILD_VERSION/${{ steps.version.outputs.version }}/g" \
-            dist/js/Version.js
+          BUILD_VERSION="${{ steps.version.outputs.version }}" node -e '
+            const fs = require("fs");
+            const file = "dist/js/Version.js";
+            const content = fs.readFileSync(file, "utf8").replaceAll("BUILD_VERSION", process.env.BUILD_VERSION);
+            fs.writeFileSync(file, content);
+          '
 
       - name: Supabase.js ersetzen
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
+          mkdir -p dist/js
           cp .github/build/Supabase.js dist/js/Supabase.js
-          sed -i \
-            -e "s|SUPABASE_URL|$SUPABASE_URL|g" \
-            -e "s|SUPABASE_KEY|$SUPABASE_KEY|g" \
-            dist/js/Supabase.js
-
-        
-      - name: HTML-Dateien verschlüsseln
-        run: |
           node -e '
             const fs = require("fs");
-            const path = require("path");
-
-            function processDir(dir) {
-              if (!fs.existsSync(dir)) return;
-              fs.readdirSync(dir).forEach(file => {
-                const fullPath = path.join(dir, file);
-                if (fs.statSync(fullPath).isDirectory()) {
-                  processDir(fullPath);
-                } else if (file.endsWith(".html")) {
-                  const content = fs.readFileSync(fullPath, "utf8");
-                  const b64 = Buffer.from(content).toString("base64");
-                  const encryptedHtml = `<!DOCTYPE html><html><head><script>document.write(decodeURIComponent(escape(atob("${b64}"))));</script></head><body></body></html>`;
-                  fs.writeFileSync(fullPath, encryptedHtml);
-                }
-              });
-            }
-            processDir("./dist");
+            const file = "dist/js/Supabase.js";
+            let content = fs.readFileSync(file, "utf8");
+            content = content.replaceAll("SUPABASE_URL", process.env.SUPABASE_URL ?? "");
+            content = content.replaceAll("SUPABASE_KEY", process.env.SUPABASE_KEY ?? "");
+            fs.writeFileSync(file, content);
           '
-            
+
       - name: JavaScript obfuszieren
         run: |
-          npx javascript-obfuscator ./dist --output ./dist \
+          npx --yes javascript-obfuscator ./dist --output ./dist_obf \
             --compact true \
             --control-flow-flattening true \
-            --control-flow-flattening-threshold 1.0 \
+            --control-flow-flattening-threshold 0.5 \
             --dead-code-injection true \
-            --dead-code-injection-threshold 1.0 \
+            --dead-code-injection-threshold 0.3 \
             --string-array true \
-            --string-array-encoding 'rc4' \
-            --string-array-threshold 1.0 \
-            --string-array-calls-transform true \
-            --string-array-calls-transform-threshold 1.0 \
+            --string-array-encoding "rc4" \
+            --string-array-threshold 0.75 \
             --string-array-rotate true \
             --string-array-shuffle true \
-            --string-array-index-shift true \
             --split-strings true \
-            --split-strings-chunk-length 3 \
+            --split-strings-chunk-length 5 \
             --numbers-to-expressions true \
             --identifier-names-generator hexadecimal \
             --rename-globals false \
-            --self-defending true \
-            --debug-protection true \
-            --debug-protection-interval 2000 \
+
             --disable-console-output true
+          cp -r dist_obf/. dist/
+          rm -rf dist_obf
 
       - name: GitHub Pages Artefakt hochladen
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v7
         with:
-          path: './dist'
+          path: "./dist"
 
   deploy:
     environment:
@@ -119,4 +102,4 @@ jobs:
     steps:
       - name: Auf GitHub Pages veröffentlichen
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
