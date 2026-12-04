@@ -83,7 +83,6 @@ jobs:
             --numbers-to-expressions true \
             --identifier-names-generator hexadecimal \
             --rename-globals false \
-
             --disable-console-output true
           cp -r dist_obf/. dist/
           rm -rf dist_obf
