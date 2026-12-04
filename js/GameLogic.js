@@ -546,7 +546,7 @@
     function createParticle(x, y) {
         const particle = document.createElement('div');
         particle.className = 'cookie-particle';
-        particle.style.backgroundImage = state.isWurstMode ? "url('img/Logo.png')" : "url('img/Keks.svg')";
+        particle.style.backgroundImage = state.isWurstMode ? "url('/img/Wurst.svg')" : "url('/img/Keks.svg')";
         const dX = (Math.random() - 0.5) * 300;
         const dY = (Math.random() - 0.5) * 300;
         particle.style.left = `${x - 15}px`;
@@ -602,7 +602,7 @@
         else inputBuffer = (key === 'w') ? 'w' : "";
         if (inputBuffer === targetWord) {
             state.isWurstMode = !state.isWurstMode;
-            App.elements.cookieBtn.src = state.isWurstMode ? "img/Logo.png" : "img/Keks.svg";
+            App.elements.cookieBtn.src = state.isWurstMode ? "/img/Wurst.svg" : "/img/Keks.svg";
             inputBuffer = "";
         }
     });
