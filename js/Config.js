@@ -7,49 +7,49 @@
             basePrice: new Decimal(15),
             cps: new Decimal(1),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Huette.png"
+            icon: "/img/Huette.png"
         },
         kristall: {
             name: "Kristall-Konditorei",
             basePrice: new Decimal(100),
             cps: new Decimal(5),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Kristall.png"
+            icon: "/img/Kristall.png"
         },
         plasma: {
             name: "Plasma-Keks-Generator",
             basePrice: new Decimal(1100),
             cps: new Decimal(40),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Plasma.png"
+            icon: "/img/Plasma.png"
         },
         labor: {
             name: "Licht-Keks-Labor",
             basePrice: new Decimal(12000),
             cps: new Decimal(200),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Labor.png"
+            icon: "/img/Labor.png"
         },
         former: {
             name: "Makro-Keks-Former",
             basePrice: new Decimal(130000),
             cps: new Decimal(1000),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Former.png"
+            icon: "/img/Former.png"
         },
         ofen: {
             name: "Schwerkraft-Ofen",
             basePrice: new Decimal(1400000),
             cps: new Decimal(6500),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Ofen.png"
+            icon: "/img/Ofen.png"
         },
         sonde: {
             name: "Back-Sonde",
             basePrice: new Decimal(20000000),
             cps: new Decimal(40000),
             priceMultiplier: new Decimal(1.15),
-            icon: "img/Sonde.png"
+            icon: "/img/Sonde.png"
         }
     };
 
@@ -59,7 +59,7 @@
             type: "clickBoost",
             boost: new Decimal(1),
             price: new Decimal(50),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Jeder Klick bringt +{value} Keks{e} mehr."
         },
         click_2: {
@@ -67,7 +67,7 @@
             type: "clickMultiplier",
             factor: new Decimal(2),
             price: new Decimal(2500),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Verdoppelt die Effizienz deiner Klicks!"
         },
         click_3: {
@@ -75,7 +75,7 @@
             type: "clickMultiplier",
             factor: new Decimal(2),
             price: new Decimal(50000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Verdoppelt die Klickkraft."
         },
         click_4: {
@@ -83,7 +83,7 @@
             type: "clickMultiplier",
             factor: new Decimal(2),
             price: new Decimal(10000000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Verdoppelt die Klickkraft."
         },
         click_5: {
@@ -91,7 +91,7 @@
             type: "clickMultiplier",
             factor: new Decimal(5),
             price: new Decimal(250000000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Verfünffacht die Effizienz deiner Klicks!"
         },
         click_6: {
@@ -99,7 +99,7 @@
             type: "clickMultiplier",
             factor: new Decimal(5),
             price: new Decimal(7500000000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Deine Klicks sind nun 5-mal so mächtig."
         },
         click_7: {
@@ -107,7 +107,7 @@
             type: "clickMultiplier",
             factor: new Decimal(10),
             price: new Decimal(150000000000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Deine Klicks werden zehnmal stärker."
         },
         click_8: {
@@ -115,7 +115,7 @@
             type: "clickMultiplier",
             factor: new Decimal(10),
             price: new Decimal(750000000000),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             desc: "Deine Klicks werden zehnmal stärker."
         },
         huette_1: {
@@ -124,7 +124,7 @@
             target: "huette",
             price: new Decimal(500),
             factor: new Decimal(2),
-            icon: "img/Huette.png",
+            icon: "/img/Huette.png",
             desc: "Die Keks-Hütten produzieren doppelt so schnell."
         },
         huette_2: {
@@ -133,7 +133,7 @@
             target: "huette",
             price: new Decimal(15000),
             factor: new Decimal(4),
-            icon: "img/Huette.png",
+            icon: "/img/Huette.png",
             desc: "Die Keks ist nun intelligent. Hütten produzieren 4-mal so viel."
         },
         huette_3: {
@@ -142,7 +142,7 @@
             target: "huette",
             price: new Decimal(100000),
             factor: new Decimal(10),
-            icon: "img/Huette.png",
+            icon: "/img/Huette.png",
             desc: "Vollautomatische Teigführung. Hütten x10."
         },
         kristall_1: {
@@ -151,7 +151,7 @@
             target: "kristall",
             price: new Decimal(5000),
             factor: new Decimal(2),
-            icon: "img/Kristall.png",
+            icon: "/img/Kristall.png",
             desc: "Kristall-Konditoreien glänzen mit 100% mehr Ertrag."
         },
         kristall_2: {
@@ -160,7 +160,7 @@
             target: "kristall",
             price: new Decimal(250000),
             factor: new Decimal(4),
-            icon: "img/Kristall.png",
+            icon: "/img/Kristall.png",
             desc: "Konditoreien produzieren 4-mal so viel."
         },
         kristall_3: {
@@ -169,7 +169,7 @@
             target: "kristall",
             price: new Decimal(25000000),
             factor: new Decimal(8),
-            icon: "img/Kristall.png",
+            icon: "/img/Kristall.png",
             desc: "Perfekte Molekularstruktur. Kristall-Konditoreien x8."
         },
         plasma_1: {
@@ -178,7 +178,7 @@
             target: "plasma",
             price: new Decimal(50000),
             factor: new Decimal(2),
-            icon: "img/Plasma.png",
+            icon: "/img/Plasma.png",
             desc: "Stabilisiert den Plasma-Fluss für doppelte Produktion."
         },
         plasma_2: {
@@ -187,7 +187,7 @@
             target: "plasma",
             price: new Decimal(3000000),
             factor: new Decimal(4),
-            icon: "img/Plasma.png",
+            icon: "/img/Plasma.png",
             desc: "Plasma-Generatoren erreichen die kritische Masse. Output x4."
         },
         plasma_3: {
@@ -196,7 +196,7 @@
             target: "plasma",
             price: new Decimal(150000000),
             factor: new Decimal(10),
-            icon: "img/Plasma.png",
+            icon: "/img/Plasma.png",
             desc: "Direkte Energie aus dem Kern eines Sterns. Plasma x10."
         },
         labor_1: {
@@ -205,7 +205,7 @@
             target: "labor",
             price: new Decimal(500000),
             factor: new Decimal(2),
-            icon: "img/Labor.png",
+            icon: "/img/Labor.png",
             desc: "Licht-Keks-Labore verdoppeln ihren Output."
         },
         labor_2: {
@@ -214,7 +214,7 @@
             target: "labor",
             price: new Decimal(40000000),
             factor: new Decimal(4),
-            icon: "img/Labor.png",
+            icon: "/img/Labor.png",
             desc: "Die Kekse sind fertig, bevor der Teig existiert. Labor x4."
         },
         labor_3: {
@@ -223,7 +223,7 @@
             target: "labor",
             price: new Decimal(2000000000),
             factor: new Decimal(10),
-            icon: "img/Labor.png",
+            icon: "/img/Labor.png",
             desc: "Importiert Kekse aus Dimensionen, in denen es nur Kekse gibt. x10."
         },
         former_1: {
@@ -232,7 +232,7 @@
             target: "former",
             price: new Decimal(50000000),
             factor: new Decimal(2),
-            icon: "img/Former.png",
+            icon: "/img/Former.png",
             desc: "Makro-Keks-Former arbeiten nun doppelt so effizient."
         },
         former_2: {
@@ -241,7 +241,7 @@
             target: "former",
             price: new Decimal(5000000000),
             factor: new Decimal(15),
-            icon: "img/Former.png",
+            icon: "/img/Former.png",
             desc: "Die Formgebung ist nun 15-mal effizienter."
         },
         former_3: {
@@ -250,7 +250,7 @@
             target: "former",
             price: new Decimal(9000000000000),
             factor: new Decimal(4),
-            icon: "img/Former.png",
+            icon: "/img/Former.png",
             desc: "Die Formgebung ist nun 4-mal effizienter."
         },
         ofen_1: {
@@ -259,7 +259,7 @@
             target: "ofen",
             price: new Decimal(5000000000),
             factor: new Decimal(2),
-            icon: "img/Ofen.png",
+            icon: "/img/Ofen.png",
             desc: "Schwerkraft-Öfen nutzen die Krümmung für doppeltes Backtempo."
         },
         ofen_2: {
@@ -268,7 +268,7 @@
             target: "ofen",
             price: new Decimal(250000000000),
             factor: new Decimal(4),
-            icon: "img/Ofen.png",
+            icon: "/img/Ofen.png",
             desc: "Die Hitze eines sterbenden Sterns. Schwerkraft-Öfen x4."
         },
         ofen_3: {
@@ -277,7 +277,7 @@
             target: "ofen",
             price: new Decimal(25000000000000),
             factor: new Decimal(4),
-            icon: "img/Ofen.png",
+            icon: "/img/Ofen.png",
             desc: "Die Hitze eines sterbenden Wurst. Schwerkraft-Öfen x4."
         },
         sonde_1: {
@@ -286,7 +286,7 @@
             target: "sonde",
             price: new Decimal(50000000000),
             factor: new Decimal(2),
-            icon: "img/Sonde.png",
+            icon: "/img/Sonde.png",
             desc: "Back-Sonden finden effizientere Routen im All x2."
         },
         sonde_2: {
@@ -295,7 +295,7 @@
             target: "sonde",
             price: new Decimal(1000000000000),
             factor: new Decimal(5),
-            icon: "img/Sonde.png",
+            icon: "/img/Sonde.png",
             desc: "Ein intergalaktisches Liefernetzwerk. Sonden-Effizienz x5."
         },
         global_1: {
@@ -303,7 +303,7 @@
             type: "globalMultiplier",
             factor: new Decimal(1.5),
             price: new Decimal(1000000000000),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "Erhöht die Produktion um 50%!"
         },
         global_2: {
@@ -311,7 +311,7 @@
             type: "globalMultiplier",
             factor: new Decimal(2),
             price: new Decimal(50000000000000),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "E=mc²? Nein, Energie = mehr Cookies! Alles wird verdoppelt."
         },
         global_3: {
@@ -319,7 +319,7 @@
             type: "globalMultiplier",
             factor: new Decimal(5),
             price: new Decimal(1000000000000000),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "Das Universum besteht nun zu 5% aus Keksteig. Alles x5."
         },
         global_4: {
@@ -327,7 +327,7 @@
             type: "globalMultiplier",
             factor: new Decimal(10),
             price: new Decimal("1e18"),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "Ein schwarzes Loch aus Schokolade zieht Kekse aus Paralleluniversen an. Alles x10."
         },
         global_5: {
@@ -335,7 +335,7 @@
             type: "globalMultiplier",
             factor: new Decimal(25),
             price: new Decimal("1e22"),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "Jedes Atom im Raumzeit-Kontinuum verhält sich nun gleichzeitig wie ein Keks. Produktion x25."
         },
         global_6: {
@@ -343,7 +343,7 @@
             type: "globalMultiplier",
             factor: new Decimal(100),
             price: new Decimal("1e27"),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             desc: "Die ultimative Vereinigung zweier Welten. Bricht die Gesetze der Physik und multipliziert alles mit 100!"
         }
     };
@@ -361,7 +361,7 @@
             type: "clickBoost",
             value: new Decimal(1),
             cost: new Decimal(1),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 800,
             y: 130,
             parents: []
@@ -372,7 +372,7 @@
             type: "clickMultiplier",
             factor: new Decimal(2),
             cost: new Decimal(2),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             x: 200, 
             y: 180,
             parents: ["root"]
@@ -383,7 +383,7 @@
             type: "globalMultiplier",
             factor: new Decimal(2),
             cost: new Decimal(4),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 800,
             y: 320,
             parents: ["root"]
@@ -394,7 +394,7 @@
             type: "globalMultiplier",
             factor: new Decimal(1.25),
             cost: new Decimal(2),
-            icon: "img/Ofen.png",
+            icon: "/img/Ofen.png",
             x: 1400,
             y: 180,
             parents: ["root"]
@@ -405,7 +405,7 @@
             type: "clickBoost",
             value: new Decimal(15),
             cost: new Decimal(5),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             x: 200,
             y: 320,
             parents: ["click_1"]
@@ -417,7 +417,7 @@
             target: "labor",
             factor: new Decimal(5),
             cost: new Decimal(10),
-            icon: "img/Labor.png",
+            icon: "/img/Labor.png",
             x: 800,
             y: 500,
             parents: ["mid_1"]
@@ -428,7 +428,7 @@
             type: "globalMultiplier",
             factor: new Decimal(2),
             cost: new Decimal(5),
-            icon: "img/Huette.png",
+            icon: "/img/Huette.png",
             x: 1400,
             y: 320,
             parents: ["idle_1"]
@@ -439,7 +439,7 @@
             type: "globalMultiplier",
             factor: new Decimal(2),
             cost: new Decimal(15),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 200,
             y: 460,
             parents: ["click_2"]
@@ -450,7 +450,7 @@
             type: "clickMultiplier",
             factor: new Decimal(10),
             cost: new Decimal(25),
-            icon: "img/Keks.svg",
+            icon: "/img/Keks.svg",
             x: 500,
             y: 400,
             parents: ["click_2", "mid_2"]
@@ -461,7 +461,7 @@
             type: "globalMultiplier",
             factor: new Decimal(3),
             cost: new Decimal(25),
-            icon: "img/Former.png",
+            icon: "/img/Former.png",
             x: 1100,
             y: 400,
             parents: ["idle_2", "mid_2"]
@@ -473,7 +473,7 @@
             target: "plasma",
             factor: new Decimal(10),
             cost: new Decimal(15),
-            icon: "img/Plasma.png",
+            icon: "/img/Plasma.png",
             x: 1400,
             y: 460,
             parents: ["idle_2"]
@@ -484,7 +484,7 @@
             type: "globalMultiplier",
             factor: new Decimal(2),
             cost: new Decimal(40),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 200,
             y: 700,
             parents: ["left_1", "bridge_l"]
@@ -495,7 +495,7 @@
             type: "globalMultiplier",
             factor: new Decimal(5),
             cost: new Decimal(60),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 800,
             y: 700,
             parents: ["bridge_l", "bridge_r"]
@@ -506,7 +506,7 @@
             type: "globalMultiplier",
             factor: new Decimal(5),
             cost: new Decimal(40),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 1400,
             y: 700,
             parents: ["idle_3", "bridge_r"]
@@ -517,7 +517,7 @@
             type: "globalMultiplier",
             factor: new Decimal(15),
             cost: new Decimal(250),
-            icon: "img/Logo.png",
+            icon: "/img/Wurst.svg",
             x: 800,
             y: 870,
             parents: ["click_4", "mid_3", "idle_4"]

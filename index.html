@@ -9,17 +9,17 @@
         <link rel="canonical" href="https://wurstclicker.team-wurstwasser.com/">
         <title>Wurstclicker</title>
         <link rel="icon" type="image/x-icon" href="/favicon.ico">
-        <link rel="icon" type="image/png" sizes="256x256" href="/img/Logo.png">
+        <link rel="icon" type="image/svg+xml" href="/img/Logo.svg">
         <link rel="stylesheet" href="/Style.css">
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/decimal.js/10.6.0/decimal.js"></script>
-        <script src="js/Supabase.js"></script>
-        <script src="js/Main.js"></script>
+        <script src="/js/Supabase.js"></script>
+        <script src="/js/Main.js"></script>
     </head>
 
     <body>
         <div id="auth-screen">
-            <img src="/img/Logo.png" class="auth-logo" alt="Wurstclicker Logo">
+            <img src="/img/Wurst.svg" class="auth-logo" alt="Wurstclicker Logo">
             <h1>Wurstclicker</h1>
             <div class="auth-box">
                 <div class="auth-tabs">
@@ -37,8 +37,8 @@
                         <div class="password-input-wrapper">
                             <input id="auth-login-password" name="password" type="password" placeholder="Passwort" class="auth-input" autocomplete="current-password" required>
                             <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                             </button>
                         </div>
                     </div>
@@ -61,8 +61,8 @@
                         <div class="password-input-wrapper">
                             <input id="auth-register-password" name="new-password" type="password" placeholder="Passwort" class="auth-input" autocomplete="new-password" required>
                             <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                             </button>
                         </div>
                     </div>
@@ -71,8 +71,8 @@
                         <div class="password-input-wrapper">
                             <input id="auth-register-password-confirm" name="new-password-confirm" type="password" placeholder="Passwort wiederholen" class="auth-input" autocomplete="new-password" required>
                             <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                             </button>
                         </div>
                     </div>
@@ -112,7 +112,7 @@
 
         <div class="header-container">
             <a href="https://team-wurstwasser.com/" class="logo-link">
-                <img class="logo" src="/img/Logo.png" alt="Logo">
+                <img class="logo" src="/img/Wurst.svg" alt="Logo">
                 <span class="logo-text">Team Wurstwasser</span>
             </a>
         </div>
@@ -286,8 +286,8 @@
                             <div class="password-input-wrapper">
                                 <input id="account-password-old" type="password" class="auth-input" placeholder="Aktuelles Passwort" autocomplete="current-password" required>
                                 <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                    <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                    <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                    <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                    <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                                 </button>
                             </div>
                         </div>
@@ -296,8 +296,8 @@
                             <div class="password-input-wrapper">
                                 <input id="account-password" type="password" class="auth-input" placeholder="Neues Passwort" autocomplete="new-password" required>
                                 <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                    <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                    <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                    <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                    <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                                 </button>
                             </div>
                         </div>
@@ -306,8 +306,8 @@
                             <div class="password-input-wrapper">
                                 <input id="account-password-confirm" type="password" class="auth-input" placeholder="Neues Passwort bestätigen" autocomplete="new-password" required>
                                 <button type="button" class="pw-toggle-btn" aria-label="Passwort anzeigen">
-                                    <img src="img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
-                                    <img src="img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
+                                    <img src="/img/Eye-open.svg" class="eye-icon eye-open" alt="Passwort anzeigen">
+                                    <img src="/img/Eye-closed.svg" class="eye-icon eye-closed" alt="Passwort verbergen" style="display:none;">
                                 </button>
                             </div>
                         </div>
